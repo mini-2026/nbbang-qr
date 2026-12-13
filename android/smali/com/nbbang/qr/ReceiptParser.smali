@@ -21,6 +21,8 @@
 
 .field private static final SKIP:[Ljava/lang/String;
 
+.field public static byKey:Z
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -88,7 +90,7 @@
 
     sput-object v0, Lcom/nbbang/qr/ReceiptParser;->SKIP:[Ljava/lang/String;
 
-    const-string v0, "(?<![\\d.,])(\\d{1,3}(?:[,.]\\d{3})+)(?![\\d,.]*\\d{2}[:/-])"
+    const-string v0, "(?<![\\d.,])(\\d{1,3}(?:[,.] ?\\d{3})+)(?![\\d,.]*\\d{2}[:/-])"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -175,6 +177,22 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
+    const-string v1, "(?<=[\\d,.])[Oo\u00d8\u00f8]"
+
+    const-string v2, "0"
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     const-string v1, ".*\\d{2,4}[-/.]\\d{1,2}[-/.]\\d{1,2}.*"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -224,7 +242,7 @@
 
     move-result-object v2
 
-    const-string v3, "[,.]"
+    const-string v3, "[,. ]"
 
     const-string v4, ""
 
@@ -298,6 +316,8 @@
     array-length v1, v0
 
     const/4 v2, 0x0
+
+    sput-boolean v2, Lcom/nbbang/qr/ReceiptParser;->byKey:Z
 
     :goto_0
     const-wide/16 v3, 0x0
@@ -373,6 +393,10 @@
     invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v0
+
+    const/4 v2, 0x1
+
+    sput-boolean v2, Lcom/nbbang/qr/ReceiptParser;->byKey:Z
 
     goto/16 :goto_6
 
@@ -841,4 +865,74 @@
 
     :goto_1
     return-object v2
+.end method
+
+.method public static sideways(Ljava/util/List;)Z
+    .locals 6
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/nbbang/qr/ReceiptParser$Line;
+
+    iget-object v3, v2, Lcom/nbbang/qr/ReceiptParser$Line;->text:Ljava/lang/String;
+
+    invoke-virtual {v3}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    const/4 v4, 0x3
+
+    if-lt v3, v4, :goto_0
+
+    iget v3, v2, Lcom/nbbang/qr/ReceiptParser$Line;->bottom:I
+
+    iget v4, v2, Lcom/nbbang/qr/ReceiptParser$Line;->top:I
+
+    sub-int/2addr v3, v4
+
+    iget v4, v2, Lcom/nbbang/qr/ReceiptParser$Line;->right:I
+
+    iget v5, v2, Lcom/nbbang/qr/ReceiptParser$Line;->left:I
+
+    sub-int/2addr v4, v5
+
+    if-le v3, v4, :cond_1
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    if-le v0, v1, :cond_3
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_3
+    const/4 p0, 0x0
+
+    return p0
 .end method
