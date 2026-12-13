@@ -28,6 +28,12 @@
 
 .field private cardMode:Z
 
+.field private ocrBmp:Landroid/graphics/Bitmap;
+
+.field private ocrFirst:Ljava/util/List;
+
+.field private ocrRot:I
+
 .field private pageReady:Z
 
 .field private final pendingJs:Ljava/util/List;
@@ -1503,91 +1509,18 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     .line 9
-    new-instance v1, Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions$Builder;
+    iput-object p1, p0, Lcom/nbbang/qr/MainActivity;->ocrBmp:Landroid/graphics/Bitmap;
 
-    .line 10
-    .line 11
-    invoke-direct {v1}, Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions$Builder;-><init>()V
+    const/4 v1, 0x0
 
-    .line 12
-    .line 13
-    .line 14
-    invoke-virtual {v1}, Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions$Builder;->build()Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions;
+    iput v1, p0, Lcom/nbbang/qr/MainActivity;->ocrRot:I
 
-    .line 15
-    .line 16
-    .line 17
-    move-result-object v1
+    const/4 v1, 0x0
 
-    .line 18
-    invoke-static {v1}, Lcom/google/mlkit/vision/text/TextRecognition;->getClient(Lcom/google/mlkit/vision/text/TextRecognizerOptionsInterface;)Lcom/google/mlkit/vision/text/TextRecognizer;
+    iput-object v1, p0, Lcom/nbbang/qr/MainActivity;->ocrFirst:Ljava/util/List;
 
-    .line 19
-    .line 20
-    .line 21
-    move-result-object v1
+    invoke-direct {p0, v0}, Lcom/nbbang/qr/MainActivity;->runOcr(Ljava/lang/String;)V
 
-    .line 22
-    const/4 v2, 0x0
-
-    .line 23
-    invoke-static {p1, v2}, Lcom/google/mlkit/vision/common/InputImage;->fromBitmap(Landroid/graphics/Bitmap;I)Lcom/google/mlkit/vision/common/InputImage;
-
-    .line 24
-    .line 25
-    .line 26
-    move-result-object p1
-
-    .line 27
-    invoke-interface {v1, p1}, Lcom/google/mlkit/vision/text/TextRecognizer;->process(Lcom/google/mlkit/vision/common/InputImage;)Lt0/i;
-
-    .line 28
-    .line 29
-    .line 30
-    move-result-object p1
-
-    .line 31
-    new-instance v1, Lcom/nbbang/qr/i;
-
-    .line 32
-    .line 33
-    invoke-direct {v1, p0, v0}, Lcom/nbbang/qr/i;-><init>(Lcom/nbbang/qr/MainActivity;Ljava/lang/String;)V
-
-    .line 34
-    .line 35
-    .line 36
-    check-cast p1, Lt0/p;
-
-    .line 37
-    .line 38
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 39
-    .line 40
-    .line 41
-    sget-object v2, Lt0/k;->a:LO/j;
-
-    .line 42
-    .line 43
-    invoke-virtual {p1, v2, v1}, Lt0/p;->b(Ljava/util/concurrent/Executor;Lt0/g;)Lt0/p;
-
-    .line 44
-    .line 45
-    .line 46
-    new-instance v1, Lcom/nbbang/qr/i;
-
-    .line 47
-    .line 48
-    invoke-direct {v1, p0, v0}, Lcom/nbbang/qr/i;-><init>(Lcom/nbbang/qr/MainActivity;Ljava/lang/String;)V
-
-    .line 49
-    .line 50
-    .line 51
-    invoke-virtual {p1, v2, v1}, Lt0/p;->a(Ljava/util/concurrent/Executor;Lt0/f;)Lt0/p;
-
-    .line 52
-    .line 53
-    .line 54
     return-void
 
     .line 55
@@ -2174,6 +2107,36 @@
     return-void
 .end method
 
+.method private runOcr(Ljava/lang/String;)V
+    .locals 4
+
+    move-object v3, p1
+
+    new-instance v1, Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions$Builder;
+    invoke-direct {v1}, Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions$Builder;-><init>()V
+    invoke-virtual {v1}, Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions$Builder;->build()Lcom/google/mlkit/vision/text/korean/KoreanTextRecognizerOptions;
+    move-result-object v1
+    invoke-static {v1}, Lcom/google/mlkit/vision/text/TextRecognition;->getClient(Lcom/google/mlkit/vision/text/TextRecognizerOptionsInterface;)Lcom/google/mlkit/vision/text/TextRecognizer;
+    move-result-object v1
+    iget-object p1, p0, Lcom/nbbang/qr/MainActivity;->ocrBmp:Landroid/graphics/Bitmap;
+
+    iget v2, p0, Lcom/nbbang/qr/MainActivity;->ocrRot:I
+    invoke-static {p1, v2}, Lcom/google/mlkit/vision/common/InputImage;->fromBitmap(Landroid/graphics/Bitmap;I)Lcom/google/mlkit/vision/common/InputImage;
+    move-result-object p1
+    invoke-interface {v1, p1}, Lcom/google/mlkit/vision/text/TextRecognizer;->process(Lcom/google/mlkit/vision/common/InputImage;)Lt0/i;
+    move-result-object p1
+    new-instance v1, Lcom/nbbang/qr/i;
+    invoke-direct {v1, p0, v3}, Lcom/nbbang/qr/i;-><init>(Lcom/nbbang/qr/MainActivity;Ljava/lang/String;)V
+    check-cast p1, Lt0/p;
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sget-object v2, Lt0/k;->a:LO/j;
+    invoke-virtual {p1, v2, v1}, Lt0/p;->b(Ljava/util/concurrent/Executor;Lt0/g;)Lt0/p;
+    new-instance v1, Lcom/nbbang/qr/i;
+    invoke-direct {v1, p0, v3}, Lcom/nbbang/qr/i;-><init>(Lcom/nbbang/qr/MainActivity;Ljava/lang/String;)V
+    invoke-virtual {p1, v2, v1}, Lt0/p;->a(Ljava/util/concurrent/Executor;Lt0/f;)Lt0/p;
+    return-void
+.end method
+
 .method private onText(Lcom/google/mlkit/vision/text/Text;Ljava/lang/String;)V
     .locals 11
 
@@ -2259,6 +2222,91 @@
     goto :goto_0
 
     :cond_2
+    invoke-static {v0}, Lcom/nbbang/qr/ReceiptParser;->sideways(Ljava/util/List;)Z
+
+    move-result v1
+
+    if-nez v1, :ocr_try
+
+    invoke-static {v0}, Lcom/nbbang/qr/ReceiptParser;->parse(Ljava/util/List;)Lcom/nbbang/qr/ReceiptParser$Result;
+
+    sget-boolean v1, Lcom/nbbang/qr/ReceiptParser;->byKey:Z
+
+    if-nez v1, :ocr_ok
+
+    iget-boolean v1, p0, Lcom/nbbang/qr/MainActivity;->cardMode:Z
+
+    if-eqz v1, :ocr_try
+
+    invoke-static {v0}, Lcom/nbbang/qr/CardParser;->parse(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :ocr_ok
+
+    :ocr_try
+    iget-object v1, p0, Lcom/nbbang/qr/MainActivity;->ocrBmp:Landroid/graphics/Bitmap;
+
+    if-eqz v1, :ocr_ok
+
+    iget-object v1, p0, Lcom/nbbang/qr/MainActivity;->ocrFirst:Ljava/util/List;
+
+    if-nez v1, :ocr_has
+
+    iput-object v0, p0, Lcom/nbbang/qr/MainActivity;->ocrFirst:Ljava/util/List;
+
+    :ocr_has
+    iget v1, p0, Lcom/nbbang/qr/MainActivity;->ocrRot:I
+
+    const/16 v2, 0x5a
+
+    if-nez v1, :ocr_r1
+
+    goto :ocr_next
+
+    :ocr_r1
+    const/16 v2, 0x10e
+
+    if-eq v1, v2, :ocr_r2
+
+    const/16 v3, 0x5a
+
+    if-eq v1, v3, :ocr_next
+
+    goto :ocr_last
+
+    :ocr_r2
+    const/16 v2, 0xb4
+
+    :ocr_next
+    iput v2, p0, Lcom/nbbang/qr/MainActivity;->ocrRot:I
+
+    const-string v1, "\uc0ac\uc9c4\uc744 \ub3cc\ub824\uc11c \ub2e4\uc2dc \uc77d\ub294 \uc911\u2026"
+
+    invoke-direct {p0, v1}, Lcom/nbbang/qr/MainActivity;->status(Ljava/lang/String;)V
+
+    invoke-direct {p0, p2}, Lcom/nbbang/qr/MainActivity;->runOcr(Ljava/lang/String;)V
+
+    return-void
+
+    :ocr_last
+    iget-object v1, p0, Lcom/nbbang/qr/MainActivity;->ocrFirst:Ljava/util/List;
+
+    if-eqz v1, :ocr_ok
+
+    move-object v0, v1
+
+    :ocr_ok
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/nbbang/qr/MainActivity;->ocrBmp:Landroid/graphics/Bitmap;
+
+    iput-object v1, p0, Lcom/nbbang/qr/MainActivity;->ocrFirst:Ljava/util/List;
+
     iget-boolean p1, p0, Lcom/nbbang/qr/MainActivity;->cardMode:Z
 
     if-eqz p1, :cond_3
