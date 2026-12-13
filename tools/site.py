@@ -105,5 +105,14 @@ import pwa
 if about.get('web'):
     pwa.add(out, about)
     pwa.guide(out, about)
+    # 웹 전용 영수증 글자 읽기 도구 (APK에는 넣지 않아요 — 앱은 폰 글자 인식을 써요)
+    if os.path.isdir('site/ocr'):
+        shutil.copytree('site/ocr', os.path.join(out, 'app', 'ocr'))
+        page = os.path.join(out, 'app', 'index.html')
+        h = open(page, encoding='utf-8').read()
+        h = pwa._csp_add(h, 'script-src', "'wasm-unsafe-eval'")
+        h = pwa._csp_add(h, 'worker-src', "'self'")
+        h = pwa._csp_add(h, 'connect-src', "'self'")
+        open(page, 'w', encoding='utf-8').write(h)
 open(os.path.join(out, '.nojekyll'), 'w').close()
 print('site ok', len(notes), 'notes')
