@@ -1,7 +1,7 @@
 {
  "name": "N빵",
  "apk": "nbbang-qr.apk",
- "tag": "code",
+ "tag": "name",
  "web": true,
  "webroot": "assets",
  "intro": [
