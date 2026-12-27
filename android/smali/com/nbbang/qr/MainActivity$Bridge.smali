@@ -314,3 +314,19 @@
     invoke-static {v0, v1}, Lupd/U;->browser(Landroid/app/Activity;Ljava/lang/String;)V
     return-void
 .end method
+
+.method public keepOn(Z)V
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/nbbang/qr/MainActivity$Bridge;->this$0:Lcom/nbbang/qr/MainActivity;
+
+    new-instance v1, Lcom/nbbang/qr/KeepOn;
+
+    invoke-direct {v1, v0, p1}, Lcom/nbbang/qr/KeepOn;-><init>(Landroid/app/Activity;Z)V
+
+    invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    return-void
+.end method
