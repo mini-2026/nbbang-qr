@@ -67,4 +67,4 @@ p=await open();for(const [v,w] of [['₩１２,０００','12,000원'],['50000-5
 // 13 화면 넘침
 for(const w of [320,360,390,430])for(const fs of [0,1,2]){p=await open({...M([P(1,'나','3333-01-1234567'),P(2,'김수한무거북이')],[{name:'음식점',amount:3568000,payer:1}]),'nbbang-fs':fs,'nbbang-items':[{name:'음식점',amount:3568000}]},{w});
  const chk=()=>p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,innerWidth]);const a=await chk();await multi(p);const b=await chk();await p.locator('#mPays .del').tap();await W(p,100);const u=await p.locator('.undo button').boundingBox();ok(`${w}px 글자${fs} 넘침 없음`,a[0]<=0&&b[0]<=0&&a[1]===w&&b[1]===w&&u.height<=60&&!p.errs.length,[a,b,u,p.errs]);await p.context().close()}
-await br.close();console.log(bad?`실패 ${bad}`:'모두 통과');process.exit(bad?1:0)})();
+await br.close();console.log(bad?`실패 ${bad}`:'모두 통과');process.exit(bad?1:0)})().catch(e=>{console.log('❌ 멈춤',e.message.slice(0,300));process.exit(1)});
